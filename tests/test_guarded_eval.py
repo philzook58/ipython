@@ -679,8 +679,12 @@ def quacks_like(test_duck, reference_duck):
         ["\n".join(["a: list[str]", "a"]), list, quacks_like],
         ["\n".join(["a: list[str]", "a[0]"]), str, quacks_like],
         ["\n".join(["a: list[str]", "a[999]"]), str, quacks_like],
+        # unpacking takes one element per target
+        ["\n".join(["a: list[str]", "b, c = a", "c"]), str, quacks_like],
+        ["\n".join(["a: list[str]", "b, *rest = a", "rest"]), list, isinstance],
         # set
         ["\n".join(["a: set[str]", "a"]), set, quacks_like],
+        ["\n".join(["a: set[str]", "b, c = a", "c"]), str, quacks_like],
         # for tuples we do know which element is which
         ["\n".join(["a: tuple[str, int]", "a"]), tuple, isinstance],
         ["\n".join(["a: tuple[str, int]", "a[0]"]), str, isinstance],

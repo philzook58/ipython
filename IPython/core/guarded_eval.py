@@ -562,8 +562,12 @@ def _handle_assign(node: ast.Assign, context: EvaluationContext):
     for target in node.targets:
         if isinstance(target, (ast.Tuple, ast.List)):
             # Handle unpacking assignment
-            values = list(value)
             targets = target.elts
+            if isinstance(value, _Duck) and isinstance(value.items, _GetItemDuck):
+                # Unknown length and every index answers, so `list()` would not stop
+                values = [value[i] for i in range(len(targets))]
+            else:
+                values = list(value)
             starred = [i for i, t in enumerate(targets) if isinstance(t, ast.Starred)]
 
             # Unified handling: treat no starred as starred at end
